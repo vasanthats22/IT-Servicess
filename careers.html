@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Careers | Join Our IT Team</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Outfit', sans-serif;
+            background: #f0f4f8;
+            color: #1a2a3a;
+            overflow-x: hidden;
+            width: 100%;
+            padding-top: 0;
+            transition: padding-top 0.3s ease;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        :root {
+            --primary: #1f9a8a;
+            --primary-dark: #0e7b6e;
+            --primary-light: #cdf0ea;
+            --secondary: #f59e0b;
+            --dark: #1a2a3a;
+            --dark-light: #2d4a6e;
+            --gray: #5a6e7c;
+            --gray-light: #e2e8f0;
+            --white: #ffffff;
+            --bg-light: #f0f4f8;
+        }
+
+        section {
+            padding: 80px 0;
+            width: 100%;
+        }
+
+        /* Button Styles */
+        .btn-primary, .btn-outline, .btn-white, .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: none;
+        }
+        .btn-primary { background: var(--primary); color: white; padding: 14px 32px; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); gap: 14px; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); padding: 12px 30px; }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-white { background: white; color: var(--primary); padding: 12px 28px; }
+        .btn-white:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-link { background: transparent; color: var(--primary); padding: 8px 0; border-radius: 0; border-bottom: 2px solid var(--primary); }
+        .btn-link:hover { gap: 14px; }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-badge {
+            display: inline-block;
+            background: rgba(31, 154, 138, 0.12);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 30px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grid-2, .grid-3, .grid-4 {
+            display: grid;
+            gap: 30px;
+            width: 100%;
+        }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        @media (max-width: 992px) {
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            section { padding: 60px 0; }
+        }
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .container { padding: 0 16px; }
+            section { padding: 50px 0; }
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            box-shadow: 0 4px 15px rgba(31,154,138,0.3);
+        }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+        @media (max-width: 768px) {
+            .back-to-top { bottom: 20px; right: 20px; width: 45px; height: 45px; }
+        }
+
+        /* Fallback Header/Footer */
+        .fallback-header {
+            background: #070b10;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .fallback-footer {
+            background: #0a0e17;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        /* ========== SECTION 1: HERO WITH BACKGROUND IMAGE ========== */
+        .hero-wave {
+            background: linear-gradient(135deg, rgba(26,42,58,0.85), rgba(31,154,138,0.75)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-wave::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: url('data:image/svg+xml,<svg xmlns="its1.webp" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%23f0f4f8"></path></svg>');
+            background-size: cover;
+        }
+        .hero-breadcrumb {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .hero-breadcrumb a { color: rgba(255,255,255,0.8); text-decoration: none; }
+        .hero-breadcrumb a:hover { color: white; }
+        .hero-breadcrumb span { color: var(--primary-light); }
+        .hero-content { text-align: center; max-width: 800px; margin: 0 auto; }
+
+        /* ========== SECTION 2: PERKS CARDS WITH IMAGES ========== */
+        .perks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        .perk-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid var(--gray-light);
+        }
+        .perk-card:hover { transform: translateY(-8px); border-color: var(--primary); }
+        .perk-card img { width: 70px; height: 70px; border-radius: 50%; margin-bottom: 15px; object-fit: cover; }
+        .perk-icon { font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+        @media (max-width: 992px) { .perks-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .perks-grid { grid-template-columns: 1fr; } }
+
+        /* ========== SECTION 3: VIDEO BANNER WITH MP4 VIDEO ========== */
+        .video-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .video-banner-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .video-text { flex: 1; padding: 50px; color: white; }
+        .video-thumb { flex: 1; position: relative; min-height: 300px; margin: 30px; border-radius: 30px; overflow: hidden; background: #000; }
+        .video-thumb video { width: 100%; height: 100%; object-fit: cover; }
+        .play-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+        .play-circle:hover { transform: translate(-50%, -50%) scale(1.1); }
+        @media (max-width: 992px) {
+            .video-banner-content { flex-direction: column; text-align: center; }
+            .video-thumb { margin: 0 30px 30px 30px; min-height: 250px; }
+        }
+
+        /* ========== SECTION 4: OPEN POSITIONS ========== */
+        .jobs-list {
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--gray-light);
+        }
+        .job-item {
+            border-bottom: 1px solid var(--gray-light);
+            padding: 25px 30px;
+            transition: all 0.3s;
+        }
+        .job-item:last-child { border-bottom: none; }
+        .job-item:hover { background: var(--primary-light); }
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .job-title { font-size: 1.2rem; font-weight: 700; }
+        .job-location { color: var(--gray); font-size: 0.85rem; }
+        @media (max-width: 768px) { .job-header { flex-direction: column; align-items: flex-start; } }
+
+        /* ========== SECTION 5: LIFE AT COMPANY GALLERY ========== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+        @media (max-width: 992px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .gallery-grid { grid-template-columns: 1fr; } }
+
+        /* ========== SECTION 6: VALUES WITH IMAGES ========== */
+        .values-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+        .value-circle {
+            text-align: center;
+            width: 180px;
+        }
+        .value-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            overflow: hidden;
+        }
+        .value-icon img { width: 100%; height: 100%; object-fit: cover; }
+        .value-icon i { font-size: 3rem; color: white; }
+        .value-circle:hover .value-icon { transform: scale(1.1) rotate(5deg); transition: all 0.3s; }
+
+        /* ========== SECTION 7: EMPLOYEE TESTIMONIAL ========== */
+        .testimonial-side {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 40px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .testimonial-side-img { flex: 1; text-align: center; }
+        .testimonial-side-img img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); }
+        .testimonial-side-text { flex: 2; }
+        @media (max-width: 768px) {
+            .testimonial-side { text-align: center; flex-direction: column; }
+        }
+
+        /* ========== SECTION 8: PARALLAX CTA WITH BG IMAGE ========== */
+        .parallax-cta {
+            background: linear-gradient(rgba(26,42,58,0.85), rgba(31,154,138,0.75)), url('its2.webp');
+            background-attachment: fixed;
+            background-size: cover;
+            text-align: center;
+            color: white;
+            border-radius: 50px;
+            margin: 0 24px;
+        }
+        @media (max-width: 768px) { .parallax-cta { margin: 0 16px; border-radius: 30px; } }
+
+        /* ========== SECTION 9: APPLICATION PROCESS ========== */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            counter-reset: step;
+        }
+        .process-step-card {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            padding: 30px 20px;
+            background: var(--white);
+            border-radius: 20px;
+            counter-increment: step;
+            border: 1px solid var(--gray-light);
+        }
+        .process-step-card::before {
+            content: counter(step);
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+        }
+        .process-step-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        @media (max-width: 768px) { .process-steps { flex-direction: column; } }
+
+        /* ========== SECTION 10: FINAL CTA ========== */
+        .final-cta {
+            background: linear-gradient(135deg, var(--dark), var(--dark-light));
+            border-radius: 40px;
+            padding: 60px;
+            text-align: center;
+            color: white;
+        }
+        @media (max-width: 768px) { .final-cta { padding: 40px 25px; } }
+    </style>
+</head>
+<body>
+
+<!-- HEADER PLACEHOLDER -->
+<div id="header-placeholder"></div>
+
+<!-- ========== SECTION 1: HERO WITH BACKGROUND IMAGE ========== -->
+<section class="hero-wave">
+    <div class="container">
+        <div class="hero-breadcrumb" data-aos="fade-down">
+            <a href="home.html">Home</a> <span>/</span>
+            <a href="careers.html" style="color: white;">Careers</a>
+        </div>
+        <div class="hero-content" data-aos="fade-up">
+            <span class="section-badge" style="background: rgba(255,255,255,0.2); color: white;">🚀 JOIN OUR TEAM</span>
+            <h1 style="font-size: clamp(2rem, 6vw, 3.8rem); font-weight: 800; margin: 20px 0;">Shape the Future of IT</h1>
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">Join a team of innovators, problem-solvers, and tech enthusiasts building the next generation of IT solutions.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="404.html" class="btn-white">View Open Positions <i class="fas fa-arrow-right"></i></a>
+                <a href="404.html" class="btn-outline" style="border-color: white; color: white;">Learn About Us <i class="fas fa-play"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SECTION 2: PERKS & BENEFITS WITH IMAGES ========== -->
+<section>
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">🎁 PERKS & BENEFITS</span>
+            <h2 class="section-title">Why You'll Love Working Here</h2>
+            <p class="section-subtitle">We take care of our team so you can focus on doing your best work</p>
+        </div>
+        <div class="perks-grid">
+            <div class="perk-card" data-aos="fade-up"><img src="its5.webp" alt="Health"><i class="fas fa-heartbeat perk-icon"></i><h3>Health Insurance</h3><p style="color: var(--gray);">Comprehensive medical, dental, and vision coverage</p><a href="404.html" class="btn-link">Learn More</a></div>
+            <div class="perk-card" data-aos="fade-up" data-aos-delay="100"><img src="its6.webp" alt="401k"><i class="fas fa-chart-line perk-icon"></i><h3>401(k) Matching</h3><p style="color: var(--gray);">Competitive retirement savings plan with company match</p><a href="404.html" class="btn-link">Learn More</a></div>
+            <div class="perk-card" data-aos="fade-up" data-aos-delay="200"><img src="its7.webp" alt="Remote"><i class="fas fa-laptop-house perk-icon"></i><h3>Remote Work</h3><p style="color: var(--gray);">Flexible work arrangements and remote options</p><a href="404.html" class="btn-link">Learn More</a></div>
+            <div class="perk-card" data-aos="fade-up" data-aos-delay="300"><img src="its8.webp" alt="Learning"><i class="fas fa-graduation-cap perk-icon"></i><h3>Learning Budget</h3><p style="color: var(--gray);">Annual stipend for courses and certifications</p><a href="404.html" class="btn-link">Learn More</a></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SECTION 3: VIDEO BANNER WITH MP4 VIDEO ========== -->
+<div class="container" data-aos="zoom-in">
+    <div class="video-banner">
+        <div class="video-banner-content">
+            <div class="video-text">
+                <span class="section-badge" style="background: rgba(255,255,255,0.2); color: white;">🎥 INSIDE LOOK</span>
+                <h2 style="font-size: clamp(1.5rem, 4vw, 2rem); margin: 15px 0;">Life at Our Company</h2>
+                <p>Watch this video to see what it's like to work with us and meet some of our amazing team members.</p>
+                <a href="404.html" class="btn-white" style="margin-top: 20px;">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="video-thumb">
+                <video id="companyVideo" poster="its9.webp">
+                    <source src="itv1.mp4" type="video/mp4">
+                </video>
+                <button class="play-circle" id="playVideoBtn"><i class="fas fa-play fa-2x" style="color: var(--primary);"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== SECTION 4: OPEN POSITIONS ========== -->
+<section style="background: var(--bg-light);">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">💼 OPEN POSITIONS</span>
+            <h2 class="section-title">Join Our Growing Team</h2>
+            <p class="section-subtitle">We're looking for talented individuals to join our mission</p>
+        </div>
+        <div class="jobs-list" data-aos="fade-up">
+            <div class="job-item"><div class="job-header"><div><div class="job-title">Senior Cloud Architect</div><div class="job-location"><i class="fas fa-map-marker-alt"></i> Remote / US</div></div><a href="404.html" class="btn-outline" style="padding: 8px 24px;">Apply Now →</a></div></div>
+            <div class="job-item"><div class="job-header"><div><div class="job-title">Cybersecurity Specialist</div><div class="job-location"><i class="fas fa-map-marker-alt"></i> New York, NY</div></div><a href="404.html" class="btn-outline" style="padding: 8px 24px;">Apply Now →</a></div></div>
+            <div class="job-item"><div class="job-header"><div><div class="job-title">AI/ML Engineer</div><div class="job-location"><i class="fas fa-map-marker-alt"></i> Remote / Global</div></div><a href="404.html" class="btn-outline" style="padding: 8px 24px;">Apply Now →</a></div></div>
+            <div class="job-item"><div class="job-header"><div><div class="job-title">DevOps Engineer</div><div class="job-location"><i class="fas fa-map-marker-alt"></i> San Francisco, CA</div></div><a href="404.html" class="btn-outline" style="padding: 8px 24px;">Apply Now →</a></div></div>
+            <div class="job-item"><div class="job-header"><div><div class="job-title">Technical Project Manager</div><div class="job-location"><i class="fas fa-map-marker-alt"></i> Austin, TX</div></div><a href="404.html" class="btn-outline" style="padding: 8px 24px;">Apply Now →</a></div></div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="404.html" class="btn-primary">View All Positions <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SECTION 5: LIFE AT COMPANY GALLERY ========== -->
+<section>
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">📸 LIFE AT COMPANY</span>
+            <h2 class="section-title">Behind the Scenes</h2>
+            <p class="section-subtitle">A glimpse into our culture and daily life</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-aos="zoom-in"><img src="its15.webp" alt="Team Meeting"><div class="gallery-overlay"><h4>Team Collaboration</h4></div></div>
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100"><img src="its14.webp" alt="Office Space"><div class="gallery-overlay"><h4>Modern Workspace</h4></div></div>
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200"><img src="its13.webp" alt="Team Event"><div class="gallery-overlay"><h4>Team Building</h4></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SECTION 6: OUR VALUES WITH IMAGES ========== -->
+<section style="background: var(--bg-light);">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">⭐ OUR VALUES</span>
+            <h2 class="section-title">What Guides Us</h2>
+            <p class="section-subtitle">The principles that drive our culture and decisions</p>
+        </div>
+        <div class="values-grid">
+            <div class="value-circle" data-aos="zoom-in"><div class="value-icon"><img src="its16.webp" alt="Innovation"></div><h3>Innovation</h3><p style="color: var(--gray);">Always learning, always improving</p></div>
+            <div class="value-circle" data-aos="zoom-in" data-aos-delay="100"><div class="value-icon"><img src="its17.webp" alt="Integrity"></div><h3>Integrity</h3><p style="color: var(--gray);">Doing the right thing, always</p></div>
+            <div class="value-circle" data-aos="zoom-in" data-aos-delay="200"><div class="value-icon"><img src="its18.webp" alt="Collaboration"></div><h3>Collaboration</h3><p style="color: var(--gray);">Better together</p></div>
+            <div class="value-circle" data-aos="zoom-in" data-aos-delay="300"><div class="value-icon"><img src="its1.webp" alt="Excellence"></div><h3>Excellence</h3><p style="color: var(--gray);">Delivering our best every day</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SECTION 7: EMPLOYEE TESTIMONIAL ========== -->
+<section>
+    <div class="container">
+        <div class="testimonial-side" data-aos="fade-up">
+            <div class="testimonial-side-img"><img src="its2.webp" alt="Employee Sarah"><div style="margin-top: 15px;"><i class="fas fa-star" style="color: #f59e0b;"></i><i class="fas fa-star" style="color: #f59e0b;"></i><i class="fas fa-star" style="color: #f59e0b;"></i><i class="fas fa-star" style="color: #f59e0b;"></i><i class="fas fa-star" style="color: #f59e0b;"></i></div></div>
+            <div class="testimonial-side-text"><i class="fas fa-quote-left" style="font-size: 2rem; color: var(--primary);"></i><p style="margin: 20px 0; font-size: 1.1rem;">"The best place I've ever worked! Great culture, amazing colleagues, and real opportunities to grow. The work-life balance is fantastic and the benefits are top-notch."</p><h4>Sarah Johnson</h4><p style="color: var(--gray);">Senior Cloud Architect, 3+ years</p><a href="404.html" class="btn-link">More Employee Stories →</a></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SECTION 8: PARALLAX CTA WITH BG IMAGE ========== -->
+<div class="parallax-cta">
+    <div class="container" style="padding: 80px 0;" data-aos="zoom-in">
+        <i class="fas fa-rocket" style="font-size: 3rem;"></i>
+        <h2 style="font-size: clamp(1.8rem, 5vw, 2.5rem); margin: 20px 0;">Ready to Make an Impact?</h2>
+        <p style="margin-bottom: 25px;">Join us in shaping the future of IT technology</p>
+        <a href="404.html" class="btn-white">Apply Now <i class="fas fa-arrow-right"></i></a>
+    </div>
+</div>
+
+<!-- ========== SECTION 9: APPLICATION PROCESS ========== -->
+<section>
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">📋 HOW TO APPLY</span>
+            <h2 class="section-title">Simple Application Process</h2>
+            <p class="section-subtitle">Four steps to your new career</p>
+        </div>
+        <div class="process-steps">
+            <div class="process-step-card" data-aos="fade-right"><h3 style="margin-top: 20px;">Submit Application</h3><p style="color: var(--gray);">Tell us about yourself</p><a href="404.html" class="btn-link">Learn More</a></div>
+            <div class="process-step-card" data-aos="fade-up"><h3 style="margin-top: 20px;">Phone Screen</h3><p style="color: var(--gray);">Quick chat with recruiter</p><a href="404.html" class="btn-link">Learn More</a></div>
+            <div class="process-step-card" data-aos="fade-down"><h3 style="margin-top: 20px;">Technical Interview</h3><p style="color: var(--gray);">Meet the team</p><a href="404.html" class="btn-link">Learn More</a></div>
+            <div class="process-step-card" data-aos="fade-left"><h3 style="margin-top: 20px;">Offer & Onboarding</h3><p style="color: var(--gray);">Welcome to the team!</p><a href="404.html" class="btn-link">Learn More</a></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SECTION 10: FINAL CTA ========== -->
+<section>
+    <div class="container">
+        <div class="final-cta" data-aos="zoom-in">
+            <i class="fas fa-envelope" style="font-size: 3rem;"></i>
+            <h2 style="font-size: clamp(1.5rem, 5vw, 2.5rem); margin: 20px 0;">Don't See Your Dream Job?</h2>
+            <p style="margin-bottom: 25px;">Send us your resume and we'll keep you in mind for future opportunities</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="404.html" class="btn-white">Send Resume <i class="fas fa-arrow-right"></i></a>
+                <a href="404.html" class="btn-outline" style="border-color: white; color: white;">Join Talent Community <i class="fas fa-users"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="backToTopBtn">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- FOOTER PLACEHOLDER -->
+<div id="footer-placeholder"></div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: false, mirror: false, offset: 40 });
+
+    // Video Play Button Functionality
+    const video = document.getElementById('companyVideo');
+    const playBtn = document.getElementById('playVideoBtn');
+    
+    if (video && playBtn) {
+        let videoPlaying = false;
+        
+        playBtn.addEventListener('click', () => {
+            if (!videoPlaying) {
+                video.play();
+                playBtn.innerHTML = '<i class="fas fa-pause fa-2x" style="color: var(--primary);"></i>';
+                videoPlaying = true;
+            } else {
+                video.pause();
+                playBtn.innerHTML = '<i class="fas fa-play fa-2x" style="color: var(--primary);"></i>';
+                videoPlaying = false;
+            }
+        });
+        
+        video.addEventListener('ended', () => {
+            playBtn.innerHTML = '<i class="fas fa-play fa-2x" style="color: var(--primary);"></i>';
+            videoPlaying = false;
+        });
+    }
+
+    // Back to Top Button
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    });
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ===== HEADER & FOOTER LOADER =====
+    document.addEventListener('DOMContentLoaded', function() {
+        function setBodyPadding() {
+            const header = document.querySelector('header');
+            if (header) {
+                document.body.style.paddingTop = header.offsetHeight + 'px';
+            } else {
+                document.body.style.paddingTop = '0px';
+            }
+        }
+
+        fetch('header.html')
+            .then(response => response.ok ? response.text() : Promise.reject())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                setTimeout(() => {
+                    setBodyPadding();
+                    initHeaderInteractions();
+                }, 100);
+                window.addEventListener('resize', setBodyPadding);
+            })
+            .catch(() => {
+                document.getElementById('header-placeholder').innerHTML = '<div class="fallback-header">Careers Header</div>';
+                setBodyPadding();
+            });
+
+        fetch('footer.html')
+            .then(response => response.ok ? response.text() : Promise.reject())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+            })
+            .catch(() => {
+                document.getElementById('footer-placeholder').innerHTML = '<div class="fallback-footer">© 2026 IT Services. All rights reserved.</div>';
+            });
+
+        setTimeout(() => AOS.refresh(), 500);
+    });
+
+    function initHeaderInteractions() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                this.classList.toggle('active');
+                navMenu.classList.toggle('active');
+                document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : 'auto';
+                if (!navMenu.classList.contains('active')) {
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+                    document.querySelectorAll('.dropdown-icon').forEach(btn => btn.classList.remove('active'));
+                }
+            });
+        }
+        
+        document.querySelectorAll('.dropdown-icon').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const dropdown = document.getElementById(this.getAttribute('data-dropdown'));
+                if (!dropdown) return;
+                document.querySelectorAll('.dropdown-menu').forEach(menu => { if (menu.id !== dropdown.id) menu.classList.remove('show'); });
+                document.querySelectorAll('.dropdown-icon').forEach(btn => { if (btn !== this) btn.classList.remove('active'); });
+                dropdown.classList.toggle('show');
+                this.classList.toggle('active');
+            });
+        });
+        
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-item-with-dropdown')) {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+                document.querySelectorAll('.dropdown-icon').forEach(btn => btn.classList.remove('active'));
+            }
+        });
+        
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768 && menuToggle && navMenu) {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+                    document.querySelectorAll('.dropdown-icon').forEach(btn => btn.classList.remove('active'));
+                }
+            });
+        });
+        
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768 && menuToggle && navMenu) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+                document.querySelectorAll('.dropdown-icon').forEach(btn => btn.classList.remove('active'));
+            }
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>IT Services · Login</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: #0a0e17;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    /* ========== SPLIT SCREEN LAYOUT ========== */
+    .split-container {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* LEFT SIDE - Glass effect with background image */
+    .left-side {
+      flex: 1;
+      position: relative;
+      background: linear-gradient(135deg, #0a1c2c 0%, #0e2438 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .left-side::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('its3.webp');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .glass-overlay {
+      position: relative;
+      z-index: 2;
+      width: 85%;
+      max-width: 420px;
+      background: rgba(10, 20, 30, 0.55);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      border: 1px solid rgba(43, 209, 193, 0.3);
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+      animation: fadeInLeft 0.6s ease-out;
+    }
+
+    @keyframes fadeInLeft {
+      0% { opacity: 0; transform: translateX(-30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Desktop logo - visible on desktop, hidden on mobile */
+    .desktop-logo {
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+    .desktop-logo a {
+      display: inline-block;
+      text-decoration: none;
+    }
+    .desktop-logo img {
+      max-width: 140px;
+      height: auto;
+      transition: transform 0.2s ease;
+    }
+    .desktop-logo img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Mobile logo (hidden on desktop, visible on mobile) */
+    .mobile-logo {
+      display: none;
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+    .mobile-logo a {
+      display: inline-block;
+      text-decoration: none;
+    }
+    .mobile-logo img {
+      max-width: 130px;
+      height: auto;
+      transition: transform 0.2s ease;
+    }
+    .mobile-logo img:hover {
+      transform: scale(1.02);
+    }
+
+    .glass-overlay h2 {
+      color: white;
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.3px;
+      text-align: center;
+    }
+
+    .glass-overlay h2 span {
+      color: #2bd1c1;
+    }
+
+    .glass-overlay p {
+      color: #cde0f0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.8rem;
+      color: #d6e6f5;
+      font-size: 0.85rem;
+    }
+
+    .feature-list li i {
+      color: #2bd1c1;
+      font-size: 1rem;
+      width: 22px;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(43, 209, 193, 0.15);
+      border: 1px solid rgba(43, 209, 193, 0.4);
+      color: #2bd1c1;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      margin-top: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .back-home-btn:hover {
+      background: #2bd1c1;
+      color: #0a1c2c;
+      transform: translateY(-2px);
+    }
+
+    /* RIGHT SIDE - Login Form */
+    .right-side {
+      flex: 1;
+      background: #0f1620;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .login-container {
+      max-width: 450px;
+      width: 100%;
+      animation: fadeInRight 0.6s ease-out;
+    }
+
+    @keyframes fadeInRight {
+      0% { opacity: 0; transform: translateX(30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* login card - no logo on right side */
+    .login-card {
+      background: #111a24;
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      width: 100%;
+      border: 1px solid #1e2e3a;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* headings */
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #eef2ff;
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .subhead {
+      color: #9bb1c4;
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    /* form groups */
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: #cde0f0;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #2a3a48;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: #eef2ff;
+      background: #0f1820;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='its7.webp' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232bd1c1' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: #2bd1c1;
+    }
+
+    select option {
+      background: #111a24;
+    }
+
+    .hint-text {
+      font-size: 0.6rem;
+      color: #6b8a9e;
+      margin-top: 0.2rem;
+      margin-left: 0.5rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #2a3a48;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: #eef2ff;
+      background: #0f1820;
+      transition: all 0.2s ease;
+    }
+
+    input::placeholder {
+      color: #4a6a7e;
+    }
+
+    .input-error {
+      border-color: #e65f5f !important;
+    }
+
+    .error-message {
+      font-size: 0.6rem;
+      color: #e65f5f;
+      margin-top: 0.2rem;
+      margin-left: 0.6rem;
+    }
+
+    /* email wrapper with checkmark */
+    .email-input-wrapper {
+      position: relative;
+    }
+
+    .email-input-wrapper i {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #2bd1c1;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .email-input-wrapper.valid i {
+      display: block;
+    }
+
+    /* remember and forgot row */
+    .row-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 0.8rem 0 1rem;
+      font-size: 0.75rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #cde0f0;
+      cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #2bd1c1;
+    }
+
+    .forgot-link {
+      color: #2bd1c1;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    /* login button */
+    .login-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #1f9a8a, #148c7a);
+      color: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 14px rgba(31,154,138,0.3);
+      margin-bottom: 1rem;
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(135deg, #0e7b6e, #0c6b5f);
+      transform: translateY(-2px);
+    }
+
+    /* signup link */
+    .signup-text {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #9bb1c4;
+      margin-bottom: 1rem;
+    }
+
+    .signup-text a {
+      color: #2bd1c1;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* demo credentials box - minimized */
+    .demo-box {
+      background: #0a121a;
+      border-radius: 16px;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border: 1px solid #1e2e3a;
+    }
+
+    .demo-box h4 {
+      color: #2bd1c1;
+      font-size: 0.7rem;
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+
+    .demo-box p {
+      color: #9bb1c4;
+      font-size: 0.65rem;
+      margin-bottom: 0.15rem;
+      font-family: monospace;
+    }
+
+    /* security footer - minimized */
+    .security-footer {
+      text-align: center;
+      font-size: 0.6rem;
+      color: #6b8a9e;
+      border-top: 1px solid #1e2e3a;
+      padding-top: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .security-footer i {
+      color: #2bd1c1;
+      font-size: 0.65rem;
+    }
+
+    .security-footer span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .split-container {
+        flex-direction: column;
+      }
+      .left-side {
+        min-height: auto;
+        padding: 1.5rem;
+      }
+      .glass-overlay {
+        width: 100%;
+        max-width: 100%;
+        padding: 1.5rem;
+      }
+      /* Hide desktop logo on mobile */
+      .desktop-logo {
+        display: none;
+      }
+      /* Show mobile logo on mobile */
+      .mobile-logo {
+        display: block;
+      }
+      .right-side {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Desktop default: show desktop logo, hide mobile logo */
+    @media (min-width: 901px) {
+      .desktop-logo {
+        display: block;
+      }
+      .mobile-logo {
+        display: none;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .login-card {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      .row-flex {
+        flex-direction: column;
+        gap: 0.6rem;
+        align-items: flex-start;
+      }
+      .glass-overlay h2 {
+        font-size: 1.5rem;
+      }
+      .glass-overlay {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="split-container">
+    <!-- LEFT SIDE: Glass effect with background image -->
+    <div class="left-side">
+      <div class="glass-overlay">
+        <!-- Desktop logo (visible on desktop) - redirects to index.html -->
+        <div class="desktop-logo">
+          <a href="index.html">
+            <img src="logo2.webp" alt="IT Services" 
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'140\' height=\'50\' viewBox=\'0 0 140 50\'%3E%3Crect width=\'140\' height=\'50\' rx=\'12\' fill=\'%23111a24\'/%3E%3Ctext x=\'18\' y=\'32\' font-family=\'Inter\' font-size=\'20\' font-weight=\'800\' fill=\'%232bd1c1\'%3EIT%3C/text%3E%3Ctext x=\'52\' y=\'32\' font-family=\'Inter\' font-size=\'18\' font-weight=\'600\' fill=\'%239bb1c4\'%3EServices%3C/text%3E%3C/svg%3E';">
+          </a>
+        </div>
+        
+        <!-- Mobile logo (visible only on mobile) - redirects to index.html -->
+        <div class="mobile-logo">
+          <a href="index.html">
+            <img src="logo2.webp" alt="IT Services" 
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'130\' height=\'45\' viewBox=\'0 0 130 45\'%3E%3Crect width=\'130\' height=\'45\' rx=\'10\' fill=\'%23111a24\'/%3E%3Ctext x=\'15\' y=\'28\' font-family=\'Inter\' font-size=\'18\' font-weight=\'800\' fill=\'%232bd1c1\'%3EIT%3C/text%3E%3Ctext x=\'45\' y=\'28\' font-family=\'Inter\' font-size=\'16\' font-weight=\'600\' fill=\'%239bb1c4\'%3EServices%3C/text%3E%3C/svg%3E';">
+          </a>
+        </div>
+        
+        <h2>IT <span>Services</span></h2>
+        <p>Enterprise-grade IT solutions for modern businesses. Secure, scalable, and future-ready infrastructure.</p>
+        <ul class="feature-list">
+          <li><i class="fas fa-cloud-upload-alt"></i> Cloud & DevOps Automation</li>
+          <li><i class="fas fa-shield-alt"></i> Cybersecurity & Compliance</li>
+          <li><i class="fas fa-chart-line"></i> Data Analytics & AI</li>
+          <li><i class="fas fa-headset"></i> 24/7 Enterprise Support</li>
+        </ul>
+        <a href="home.html" class="back-home-btn">
+          <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Login Form (no logo) -->
+    <div class="right-side">
+      <div class="login-container">
+        <div class="login-card">
+          <h1>Welcome Back</h1>
+          <div class="subhead">Login to access your dashboard</div>
+
+          <form id="loginForm" onsubmit="return validateLogin()">
+            <!-- Login As - Dropdown (2 options only) -->
+            <div class="form-group">
+              <label>Login As</label>
+              <select id="loginAs" required>
+                <option value="" disabled selected>Select your role</option>
+                <option value="admin">IT Admin</option>
+                <option value="client">Client / Enterprise</option>
+              </select>
+              <div class="hint-text">Select role to access specific dashboard</div>
+              <div id="roleError" class="error-message"></div>
+            </div>
+
+            <!-- Email Address -->
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="email-input-wrapper" id="emailWrapper">
+                <input type="email" id="email" placeholder="admin@itservices.com" value="">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div id="emailError" class="error-message"></div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="password" placeholder="Enter your password" value="">
+              <div id="passwordError" class="error-message"></div>
+            </div>
+
+            <!-- Remember me and Forgot password -->
+            <div class="row-flex">
+              <label class="checkbox-label">
+                <input type="checkbox" id="remember"> Remember me
+              </label>
+              <a href="404.html" class="forgot-link">Forgot password?</a>
+            </div>
+            <div id="checkboxError" class="error-message" style="margin-top: -0.3rem; margin-bottom: 0.5rem;"></div>
+
+            <button type="submit" class="login-btn">Login to Dashboard</button>
+          </form>
+
+          <div class="signup-text">
+            Don't have an account? <a href="signup.html">Sign up</a>
+          </div>
+
+          <!-- Demo Credentials Box -->
+          <div class="demo-box">
+            <h4><i class="fas fa-key"></i> Demo Credentials:</h4>
+            <p>• IT Admin: admin@itservices.com</p>
+            <p>• Client: client@itservices.com</p>
+            <p>• Password: Min 8 chars, 1 uppercase, 1 number, 1 special</p>
+            <p style="margin-top: 4px; color: #2bd1c1;"><i class="fas fa-info-circle"></i> Example: Admin@123</p>
+          </div>
+
+          <div class="security-footer">
+            <span><i class="fas fa-lock"></i> 256-bit SSL</span>
+            <span><i class="fas fa-shield-alt"></i> ISO 27001</span>
+            <span><i class="fas fa-clock"></i> 24/7 Support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function validateLogin() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const loginAs = document.getElementById('loginAs').value;
+      const remember = document.getElementById('remember');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const emailWrapper = document.getElementById('emailWrapper');
+      
+      document.getElementById('emailError').textContent = '';
+      document.getElementById('passwordError').textContent = '';
+      document.getElementById('roleError').textContent = '';
+      document.getElementById('checkboxError').textContent = '';
+      emailInput.classList.remove('input-error');
+      passwordInput.classList.remove('input-error');
+      emailWrapper.classList.remove('valid');
+      
+      let isValid = true;
+
+      if (!loginAs) {
+        document.getElementById('roleError').textContent = 'Please select your role';
+        isValid = false;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email) {
+        document.getElementById('emailError').textContent = 'Email address is required';
+        emailInput.classList.add('input-error');
+        isValid = false;
+      } else if (!emailRegex.test(email)) {
+        document.getElementById('emailError').textContent = 'Enter a valid email address';
+        emailInput.classList.add('input-error');
+        isValid = false;
+      } else {
+        emailWrapper.classList.add('valid');
+      }
+
+      const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{8,}$/;
+      if (!password) {
+        document.getElementById('passwordError').textContent = 'Password is required';
+        passwordInput.classList.add('input-error');
+        isValid = false;
+      } else if (!passwordRegex.test(password)) {
+        document.getElementById('passwordError').textContent = 'Min 8 chars, 1 uppercase, 1 number, 1 special';
+        passwordInput.classList.add('input-error');
+        isValid = false;
+      }
+
+      if (!remember.checked) {
+        document.getElementById('checkboxError').textContent = 'You must check "Remember me" to continue';
+        isValid = false;
+      }
+
+      if (isValid) {
+        if (loginAs === 'admin') {
+          window.location.href = 'admin-dashboard.html';
+        } else if (loginAs === 'client') {
+          window.location.href = 'client-dashboard.html';
+        } else {
+          window.location.href = '404.html';
+        }
+      }
+      
+      return false;
+    }
+
+    document.getElementById('email').addEventListener('input', function(e) {
+      const email = e.target.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const wrapper = document.getElementById('emailWrapper');
+      
+      if (emailRegex.test(email)) {
+        wrapper.classList.add('valid');
+      } else {
+        wrapper.classList.remove('valid');
+      }
+    });
+
+    document.getElementById('loginAs').addEventListener('change', function() {
+      document.getElementById('roleError').textContent = '';
+    });
+
+    document.getElementById('remember').addEventListener('change', function() {
+      if (this.checked) {
+        document.getElementById('checkboxError').textContent = '';
+      }
+    });
+  </script>
+</body>
+</html>

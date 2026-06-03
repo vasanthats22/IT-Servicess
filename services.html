@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>IT Services | Our IT Service Offerings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Outfit', sans-serif;
+            background: #f0f4f8;
+            color: #1a2a3a;
+            overflow-x: hidden;
+            width: 100%;
+            padding-top: 0;
+            transition: padding-top 0.3s ease;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        :root {
+            --primary: #1f9a8a;
+            --primary-dark: #0e7b6e;
+            --primary-light: #cdf0ea;
+            --secondary: #f59e0b;
+            --dark: #1a2a3a;
+            --dark-light: #2d4a6e;
+            --gray: #5a6e7c;
+            --gray-light: #e2e8f0;
+            --white: #ffffff;
+            --bg-light: #f0f4f8;
+        }
+
+        section {
+            padding: 80px 0;
+            width: 100%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(31, 154, 138, 0.12);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 30px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn-primary, .btn-outline, .btn-white, .btn-link, .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: none;
+        }
+        .btn-primary { background: var(--primary); color: white; padding: 12px 28px; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); gap: 14px; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); padding: 10px 26px; }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-white { background: white; color: var(--primary); padding: 12px 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .btn-white:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-link { background: transparent; color: var(--primary); padding: 8px 0; border-radius: 0; border-bottom: 2px solid var(--primary); }
+        .btn-link:hover { gap: 14px; }
+        .btn-dark { background: var(--dark); color: white; padding: 12px 28px; }
+        .btn-dark:hover { background: var(--primary); transform: translateY(-2px); }
+
+        .grid-2, .grid-3, .grid-4 {
+            display: grid;
+            gap: 30px;
+            width: 100%;
+        }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        @media (max-width: 992px) {
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            section { padding: 60px 0; }
+        }
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .container { padding: 0 16px; }
+            section { padding: 50px 0; }
+        }
+
+        /* Hero Section */
+        .services-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(26,42,58,0.88), rgba(31,154,138,0.82)), url('its17.webp');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        .breadcrumb {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+        .breadcrumb a { color: rgba(255,255,255,0.8); text-decoration: none; }
+        .breadcrumb a:hover { color: white; }
+        .breadcrumb span { color: var(--primary-light); }
+
+        /* Service Card */
+        .service-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 32px;
+            transition: all 0.4s ease;
+            border: 1px solid var(--gray-light);
+        }
+        .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 35px rgba(31,154,138,0.1); border-color: var(--primary); }
+        .service-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin-bottom: 20px; }
+
+        /* Stats Section */
+        .stats-section { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .stats-row { display: flex; justify-content: space-between; gap: 40px; text-align: center; flex-wrap: wrap; }
+        .stat-item { flex: 1; min-width: 150px; }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: white; }
+        .stat-label { color: rgba(255,255,255,0.9); margin-top: 5px; }
+
+        /* Numbered Process */
+        .process-item {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 25px;
+            padding: 25px;
+            background: var(--white);
+            border-radius: 20px;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid var(--gray-light);
+        }
+        .process-number {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+        }
+        .process-content { flex: 1; }
+
+        /* Pricing Card */
+        .pricing-card {
+            background: var(--white);
+            border-radius: 28px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid var(--gray-light);
+        }
+        .pricing-card:hover { transform: translateY(-6px); border-color: var(--primary); }
+        .pricing-price { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin: 20px 0; }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            border: 1px solid var(--gray-light);
+        }
+        .testimonial-card:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(31,154,138,0.1); }
+
+        /* Feature Item */
+        .feature-item {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-light);
+        }
+        .feature-item:hover { transform: translateY(-5px); border-color: var(--primary); }
+
+        /* Final CTA Section - Fully Responsive */
+        .final-cta-section {
+            background: linear-gradient(135deg, var(--dark), var(--dark-light));
+        }
+        .final-cta-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .final-cta-left {
+            flex: 2;
+            color: white;
+        }
+        .final-cta-right {
+            flex: 1;
+            background: rgba(255,255,255,0.1);
+            border-radius: 28px;
+            padding: 35px;
+            text-align: center;
+            min-width: 250px;
+        }
+        @media (max-width: 768px) {
+            .final-cta-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+            .final-cta-left {
+                text-align: center;
+            }
+            .final-cta-right {
+                width: 100%;
+                padding: 30px 20px;
+            }
+            .process-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            .process-content {
+                text-align: center;
+            }
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            box-shadow: 0 4px 15px rgba(31,154,138,0.3);
+        }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
+        @media (max-width: 768px) {
+            .back-to-top { bottom: 20px; right: 20px; width: 45px; height: 45px; font-size: 1rem; }
+        }
+
+        /* Fallback Header/Footer */
+        .fallback-header {
+            background: #070b10;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .fallback-footer {
+            background: #0a0e17;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER PLACEHOLDER - Header will load here -->
+<div id="header-placeholder"></div>
+
+<!-- ========== MAIN CONTENT - SERVICES PAGE ========== -->
+
+<!-- SECTION 1: HERO WITH BREADCRUMB & BUTTONS -->
+<section class="services-hero">
+    <div class="container" data-aos="fade-up">
+        <div class="breadcrumb">
+            <a href="home.html">Home</a> <span>/</span>
+            <a href="services.html" style="color: white;">Services</a>
+        </div>
+        <h1 style="font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; margin: 20px 0;">Our IT Services</h1>
+        <p style="font-size: 1.1rem; max-width: 550px; margin-bottom: 30px;">Comprehensive technology solutions including cloud, cybersecurity, AI, and 24/7 IT support for modern enterprises.</p>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="404.html" class="btn-white">Explore All Services <i class="fas fa-arrow-right"></i></a>
+            <a href="404.html" class="btn-outline" style="border-color: white; color: white;">Schedule Consultation <i class="fas fa-calendar"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 2: CORE SERVICES GRID -->
+<section>
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">💼 CORE IT SERVICES</span>
+            <h2 class="section-title">Comprehensive IT Solutions</h2>
+            <p class="section-subtitle">End-to-end technology services tailored to your business needs</p>
+        </div>
+        <div class="grid-3">
+            <div class="service-card" data-aos="fade-up">
+                <img src="its19.webp" alt="Cloud Services">
+                <i class="fas fa-cloud" style="font-size: 2rem; color: var(--primary);"></i>
+                <h3 style="margin: 15px 0;">Cloud & DevOps</h3>
+                <p style="color: var(--gray);">AWS, Azure, GCP migration with CI/CD pipelines and Kubernetes <br> orchestration.</p>
+                <a href="404.html" class="btn-link" style="margin-top: 15px;">Learn More →</a>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="its18.webp" alt="Cybersecurity">
+                <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--primary);"></i>
+                <h3 style="margin: 15px 0;">Cybersecurity</h3>
+                <p style="color: var(--gray);">Zero-trust architecture, 24/7 threat monitoring, SOC2, GDPR, HIPAA compliance.</p>
+                <a href="404.html" class="btn-link" style="margin-top: 15px;">Learn More →</a>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="its17.webp" alt="AI Services">
+                <i class="fas fa-brain" style="font-size: 2rem; color: var(--primary);"></i>
+                <h3 style="margin: 15px 0;">AI & Data Analytics</h3>
+                <p style="color: var(--gray);">LLM integration, predictive analytics, RPA automation, and business <br> intelligence.</p>
+                <a href="404.html" class="btn-link" style="margin-top: 15px;">Learn More →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 3: SPLIT LAYOUT WITH IMAGE -->
+<section style="background: var(--white);">
+    <div class="container">
+        <div style="display: flex; gap: 50px; align-items: center; flex-wrap: wrap;">
+            <div style="flex: 1;" data-aos="fade-right">
+                <span class="section-badge">☁️ CLOUD SERVICES</span>
+                <h2 class="section-title">Cloud Migration & Management</h2>
+                <p style="color: var(--gray); margin: 20px 0;">Accelerate your digital transformation with our expert cloud solutions. We help you migrate, manage, and optimize your cloud infrastructure across AWS, Azure, and Google Cloud Platform.</p>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 10px;"></i> AWS, Azure, GCP Migration</li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 10px;"></i> CI/CD Pipeline Implementation</li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 10px;"></i> Kubernetes & Container Orchestration</li>
+                </ul>
+                <a href="404.html" class="btn-primary" style="margin-top: 20px;">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div style="flex: 1;" data-aos="fade-left">
+                <img src="its16.webp" style="width: 100%; border-radius: 28px; box-shadow: 0 20px 30px rgba(0,0,0,0.05);">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 4: STATS COUNTER SECTION -->
+<section class="stats-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge" style="background: rgba(255,255,255,0.2); color: white;">📊 OUR IMPACT</span>
+            <h2 class="section-title" style="color: white;">IT Service Excellence by Numbers</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Delivering measurable results for our clients</p>
+        </div>
+        <div class="stats-row">
+            <div class="stat-item" data-aos="zoom-in"><div class="stat-number" id="stat1">0</div><div class="stat-label">Projects Completed</div><a href="404.html" class="btn-link" style="color: white; border-bottom-color: white; margin-top: 10px;">View Work →</a></div>
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="100"><div class="stat-number" id="stat2">0</div><div class="stat-label">Happy Clients</div><a href="404.html" class="btn-link" style="color: white; border-bottom-color: white; margin-top: 10px;">Testimonials →</a></div>
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="200"><div class="stat-number" id="stat3">0</div><div class="stat-label">IT Experts</div><a href="404.html" class="btn-link" style="color: white; border-bottom-color: white; margin-top: 10px;">Meet Team →</a></div>
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="300"><div class="stat-number" id="stat4">0</div><div class="stat-label">Countries Served</div><a href="404.html" class="btn-link" style="color: white; border-bottom-color: white; margin-top: 10px;">Global Reach →</a></div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 5: NUMBERED PROCESS -->
+<section>
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">📋 OUR PROCESS</span>
+            <h2 class="section-title">How We Deliver IT Excellence</h2>
+            <p class="section-subtitle">A proven methodology for successful IT service delivery</p>
+        </div>
+        <div>
+            <div class="process-item" data-aos="fade-right">
+                <div class="process-number">1</div>
+                <div class="process-content"><h3>Discovery & Assessment</h3><p style="color: var(--gray);">We analyze your current IT infrastructure and identify opportunities for improvement.</p><a href="404.html" class="btn-link">Learn More →</a></div>
+            </div>
+            <div class="process-item" data-aos="fade-right" data-aos-delay="100">
+                <div class="process-number">2</div>
+                <div class="process-content"><h3>Strategy & Planning</h3><p style="color: var(--gray);">Custom IT roadmap designed for your unique business goals and requirements.</p><a href="404.html" class="btn-link">Learn More →</a></div>
+            </div>
+            <div class="process-item" data-aos="fade-right" data-aos-delay="200">
+                <div class="process-number">3</div>
+                <div class="process-content"><h3>Implementation & Deployment</h3><p style="color: var(--gray);">Seamless deployment with zero business disruption and continuous monitoring.</p><a href="404.html" class="btn-link">Learn More →</a></div>
+            </div>
+            <div class="process-item" data-aos="fade-right" data-aos-delay="300">
+                <div class="process-number">4</div>
+                <div class="process-content"><h3>24/7 Support & Optimization</h3><p style="color: var(--gray);">Ongoing support, proactive monitoring, and continuous improvement.</p><a href="404.html" class="btn-link">Learn More →</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 6: BACKGROUND IMAGE CTA -->
+<section style="background: linear-gradient(rgba(26,42,58,0.88), rgba(31,154,138,0.82)), url('its15.webp'); background-attachment: fixed; background-size: cover; text-align: center; color: white;">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge" style="background: rgba(255,255,255,0.2); color: white;">🛡️ 24/7 SUPPORT</span>
+            <h2 class="section-title" style="color: white;">Round-the-Clock IT Support</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">Our team of certified engineers is available 24/7 to resolve any IT issues</p>
+        </div>
+        <a href="404.html" class="btn-white">Contact Support <i class="fas fa-arrow-right"></i></a>
+    </div>
+</section>
+
+<!-- SECTION 7: PRICING PLANS -->
+<section style="background: var(--white);">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">💰 PRICING PLANS</span>
+            <h2 class="section-title">Flexible IT Service Plans</h2>
+            <p class="section-subtitle">Choose the plan that fits your business needs</p>
+        </div>
+        <div class="grid-3">
+            <div class="pricing-card" data-aos="fade-right">
+                <h3>Essential IT</h3>
+                <div class="pricing-price">$0</div>
+                <p style="color: var(--gray);">Free forever - Basic IT support</p>
+                <a href="404.html" class="btn-outline" style="margin-top: 20px;">Get Started</a>
+            </div>
+            <div class="pricing-card" style="border: 2px solid var(--primary);" data-aos="fade-up">
+                <h3>Professional IT</h3>
+                <div class="pricing-price">$299</div>
+                <p style="color: var(--gray);">per month - Full IT management</p>
+                <a href="404.html" class="btn-primary" style="margin-top: 20px;">Get Started</a>
+            </div>
+            <div class="pricing-card" data-aos="fade-left">
+                <h3>Enterprise IT</h3>
+                <div class="pricing-price">Custom</div>
+                <p style="color: var(--gray);">Tailored solution for enterprises</p>
+                <a href="404.html" class="btn-outline" style="margin-top: 20px;">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 8: TESTIMONIALS -->
+<section style="background: var(--bg-light);">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">💬 CLIENT SUCCESS</span>
+            <h2 class="section-title">What Our Clients Say</h2>
+            <p class="section-subtitle">Trusted by businesses worldwide</p>
+        </div>
+        <div class="grid-2">
+            <div class="testimonial-card" data-aos="fade-right">
+                <i class="fas fa-quote-left" style="font-size: 2rem; color: var(--primary);"></i>
+                <p style="margin: 20px 0;">"Their cloud migration services were flawless. Zero downtime and exceptional IT support throughout the entire process."</p>
+                <div style="display: flex; align-items: center; gap: 15px; margin-top: 15px; flex-wrap: wrap;">
+                    <img src="its14.webp" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                    <div><strong>Sarah Johnson</strong><br><span style="color: var(--gray);">CTO, FinTech Corp</span></div>
+                </div>
+                <a href="404.html" class="btn-link" style="margin-top: 15px;">Read Full Story →</a>
+            </div>
+            <div class="testimonial-card" data-aos="fade-left">
+                <i class="fas fa-quote-left" style="font-size: 2rem; color: var(--primary);"></i>
+                <p style="margin: 20px 0;">"The AI analytics dashboard transformed how we make decisions. Real-time insights are game-changing for our business."</p>
+                <div style="display: flex; align-items: center; gap: 15px; margin-top: 15px; flex-wrap: wrap;">
+                    <img src="its13.webp" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                    <div><strong>David Kim</strong><br><span style="color: var(--gray);">CEO, HealthTech</span></div>
+                </div>
+                <a href="404.html" class="btn-link" style="margin-top: 15px;">Read Full Story →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 9: FEATURE HIGHLIGHTS -->
+<section>
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">⭐ WHY CHOOSE US</span>
+            <h2 class="section-title">Why Top Companies Trust Our IT Services</h2>
+            <p class="section-subtitle">Industry-leading expertise and commitment to excellence</p>
+        </div>
+        <div class="grid-4">
+            <div class="feature-item" data-aos="flip-left"><i class="fas fa-rocket" style="font-size: 2rem; color: var(--primary);"></i><h3 style="margin: 15px 0;">99.99% Uptime</h3><a href="404.html" class="btn-link">Learn More</a></div>
+            <div class="feature-item" data-aos="flip-up"><i class="fas fa-lock" style="font-size: 2rem; color: var(--primary);"></i><h3 style="margin: 15px 0;">Bank-Grade Security</h3><a href="404.html" class="btn-link">Learn More</a></div>
+            <div class="feature-item" data-aos="flip-down"><i class="fas fa-headset" style="font-size: 2rem; color: var(--primary);"></i><h3 style="margin: 15px 0;">24/7 Expert Support</h3><a href="404.html" class="btn-link">Learn More</a></div>
+            <div class="feature-item" data-aos="flip-right"><i class="fas fa-infinity" style="font-size: 2rem; color: var(--primary);"></i><h3 style="margin: 15px 0;">Scalable Solutions</h3><a href="404.html" class="btn-link">Learn More</a></div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 10: FINAL CTA - FULLY RESPONSIVE -->
+<section class="final-cta-section">
+    <div class="container">
+        <div class="final-cta-wrapper">
+            <div class="final-cta-left" data-aos="fade-right">
+                <h2 style="font-size: clamp(1.8rem, 5vw, 2.5rem);">Ready to Transform<br>Your IT Infrastructure?</h2>
+                <p style="margin: 20px 0; opacity: 0.9;">Join 500+ businesses that trust us for their IT services</p>
+                <a href="404.html" class="btn-white">Start Free Consultation <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="final-cta-right" data-aos="fade-left">
+                <i class="fas fa-phone-alt" style="font-size: 2rem; color: var(--secondary);"></i>
+                <p style="margin: 15px 0;">Call us 24/7 for support</p>
+                <h3 style="font-size: 1.5rem;">+1 (888) 555-1234</h3>
+                <a href="404.html" class="btn-link" style="color: white; border-bottom-color: white; margin-top: 15px;">Contact Sales →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="backToTopBtn">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- FOOTER PLACEHOLDER - Footer will load here -->
+<div id="footer-placeholder"></div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: false, mirror: false, offset: 40 });
+
+    // Continuous Counter Animation
+    function animateNumber(element, end, duration) {
+        let start = 0;
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const current = Math.floor(progress * end);
+            element.textContent = current.toLocaleString();
+            if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateNumber(document.getElementById('stat1'), 1250, 2000);
+                animateNumber(document.getElementById('stat2'), 520, 2000);
+                animateNumber(document.getElementById('stat3'), 210, 2000);
+                animateNumber(document.getElementById('stat4'), 35, 2000);
+                counterObserver.disconnect();
+            }
+        });
+    }, { threshold: 0.3 });
+
+    const stat1 = document.getElementById('stat1');
+    if (stat1) counterObserver.observe(stat1);
+
+    // Back to Top Button
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    });
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ===== HEADER & FOOTER LOADER =====
+    document.addEventListener('DOMContentLoaded', function() {
+        function setBodyPadding() {
+            const header = document.querySelector('header');
+            if (header) {
+                document.body.style.paddingTop = header.offsetHeight + 'px';
+            } else {
+                document.body.style.paddingTop = '0px';
+            }
+        }
+
+        // Load header
+        fetch('header.html')
+            .then(response => response.ok ? response.text() : Promise.reject())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                setTimeout(() => {
+                    setBodyPadding();
+                    initHeaderInteractions();
+                }, 100);
+                window.addEventListener('resize', setBodyPadding);
+            })
+            .catch(() => {
+                document.getElementById('header-placeholder').innerHTML = '<div class="fallback-header">IT Services Header</div>';
+                setBodyPadding();
+            });
+
+        // Load footer
+        fetch('footer.html')
+            .then(response => response.ok ? response.text() : Promise.reject())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+            })
+            .catch(() => {
+                document.getElementById('footer-placeholder').innerHTML = '<div class="fallback-footer">© 2026 IT Services. All rights reserved.</div>';
+            });
+
+        setTimeout(() => AOS.refresh(), 500);
+    });
+
+    function initHeaderInteractions() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                this.classList.toggle('active');
+                navMenu.classList.toggle('active');
+                document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : 'auto';
+                if (!navMenu.classList.contains('active')) {
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+                    document.querySelectorAll('.dropdown-icon').forEach(btn => btn.classList.remove('active'));
+                }
+            });
+        }
+        
+        document.querySelectorAll('.dropdown-icon').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const dropdown = document.getElementById(this.getAttribute('data-dropdown'));
+                if (!dropdown) return;
+                document.querySelectorAll('.dropdown-menu').forEach(menu => { if (menu.id !== dropdown.id) menu.classList.remove('show'); });
+                document.querySelectorAll('.dropdown-icon').forEach(btn => { if (btn !== this) btn.classList.remove('active'); });
+                dropdown.classList.toggle('show');
+                this.classList.toggle('active');
+            });
+        });
+        
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-item-with-dropdown')) {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+                document.querySelectorAll('.dropdown-icon').forEach(btn => btn.classList.remove('active'));
+            }
+        });
+        
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768 && menuToggle && navMenu) {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+                    document.querySelectorAll('.dropdown-icon').forEach(btn => btn.classList.remove('active'));
+                }
+            });
+        });
+        
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768 && menuToggle && navMenu) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+                document.querySelectorAll('.dropdown-icon').forEach(btn => btn.classList.remove('active'));
+            }
+        });
+    }
+</script>
+</body>
+</html>

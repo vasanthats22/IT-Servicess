@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Loading · IT Services</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* PRELOADER STYLES - Full screen loader */
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0a0e17 0%, #070b10 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1), visibility 0.5s ease;
+    }
+
+    .preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-content {
+      text-align: center;
+      animation: fadeInScale 0.5s ease-out;
+    }
+
+    /* Logo animation - only logo visible */
+    .preloader-logo {
+      animation: logoFloat 2s ease-in-out infinite, logoGlow 2s ease-in-out infinite;
+    }
+
+    .preloader-logo img {
+      width: 220px;
+      height: auto;
+      max-width: 85%;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(43, 209, 193, 0.3));
+      transition: all 0.3s ease;
+    }
+
+    /* Simple loading text below logo */
+    .loading-text {
+      margin-top: 30px;
+      color: #9bb1c4;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      animation: textPulse 1.5s ease-in-out infinite;
+      text-transform: uppercase;
+    }
+
+    /* Loading dots animation */
+    .loading-dots {
+      display: inline-block;
+    }
+
+    .loading-dots::after {
+      content: '...';
+      animation: dots 1.5s steps(4, end) infinite;
+      display: inline-block;
+      width: 24px;
+      text-align: left;
+    }
+
+    @keyframes dots {
+      0%, 20% { content: ''; }
+      40% { content: '.'; }
+      60% { content: '..'; }
+      80%, 100% { content: '...'; }
+    }
+
+    /* Animations */
+    @keyframes fadeInScale {
+      0% {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes logoGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 5px rgba(43, 209, 193, 0.3));
+      }
+      50% {
+        filter: drop-shadow(0 0 20px rgba(43, 209, 193, 0.6));
+      }
+    }
+
+    @keyframes textPulse {
+      0%, 100% {
+        opacity: 0.6;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .preloader-logo img {
+        width: 160px;
+      }
+      .loading-text {
+        font-size: 12px;
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .preloader-logo img {
+        width: 130px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER - Only logo and loading text -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <!-- Logo with animation -->
+      <div class="preloader-logo">
+        <img src="logo2.webp" alt="IT Services" 
+             onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'220\' height=\'80\' viewBox=\'0 0 220 80\'%3E%3Crect width=\'220\' height=\'80\' rx=\'16\' fill=\'%23070b10\'/%3E%3Ctext x=\'30\' y=\'48\' font-family=\'Arial\' font-size=\'28\' font-weight=\'800\' fill=\'%232bd1c1\'%3EIT%3C/text%3E%3Ctext x=\'80\' y=\'48\' font-family=\'Arial\' font-size=\'26\' font-weight=\'700\' fill=\'%23eef2ff\'%3EServices%3C/text%3E%3C/svg%3E';">
+      </div>
+      
+      <!-- Loading text with animated dots -->
+      <div class="loading-text">
+        LOADING<span class="loading-dots"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const preloader = document.getElementById('preloader');
+      
+      // Set minimum display time (2.5 seconds to ensure logo is seen)
+      const minDisplayTime = 2500; // 2.5 seconds
+      
+      // Function to redirect to home.html
+      function redirectToHome() {
+        window.location.href = 'home.html';
+      }
+      
+      // Hide preloader and redirect after minimum display time
+      setTimeout(function() {
+        // Add fade out animation
+        preloader.classList.add('hide');
+        
+        // Redirect after fade out animation completes
+        setTimeout(function() {
+          redirectToHome();
+        }, 500);
+      }, minDisplayTime);
+      
+      // Fallback: Also redirect when window is fully loaded (as backup)
+      window.addEventListener('load', function() {
+        // If preloader still visible after load, ensure redirect happens
+        setTimeout(function() {
+          if (preloader && !preloader.classList.contains('hide')) {
+            preloader.classList.add('hide');
+            setTimeout(function() {
+              redirectToHome();
+            }, 3500);
+          }
+        }, 3500);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Client Portal | IT Services Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      color: #1a2a3a;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* Header Navbar - Dark Theme with Teal Accent */
+    .header {
+      background: #070b10;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid #1e2a3a;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Logo Section - ENLARGED */
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-area img {
+      height: 75px;
+      width: auto;
+      filter: brightness(1.05);
+      transition: transform 0.2s ease;
+    }
+    
+    .logo-area img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Navigation Buttons */
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #9bb1c4;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.3s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .nav-btn i {
+      margin-right: 8px;
+      color: #2bd1c1;
+    }
+
+    .nav-btn:hover {
+      background: rgba(43, 209, 193, 0.15);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: #1f9a8a;
+      color: white;
+      box-shadow: 0 4px 12px rgba(31, 154, 138, 0.4);
+    }
+
+    .nav-btn.active i {
+      color: white;
+    }
+
+    /* Right Actions */
+    .right-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-shrink: 0;
+    }
+
+    .back-home-btn, .back-login-btn {
+      background: transparent;
+      border: 1.5px solid #2bd1c1;
+      padding: 8px 20px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+    }
+
+    .back-home-btn {
+      background: transparent;
+      color: #2bd1c1;
+    }
+
+    .back-home-btn:hover {
+      background: #2bd1c1;
+      color: #0a1c2c;
+      transform: translateY(-2px);
+    }
+
+    .back-login-btn {
+      background: #1f9a8a;
+      color: white;
+      border-color: #1f9a8a;
+      box-shadow: 0 2px 8px rgba(31, 154, 138, 0.3);
+    }
+
+    .back-login-btn:hover {
+      background: #0e7b6e;
+      transform: translateY(-2px);
+    }
+
+    /* Main Container - LIGHT BACKGROUND */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      overflow-x: hidden;
+      width: 100%;
+      background: #f0f4f8;
+    }
+
+    /* Dashboard Title */
+    .dashboard-title {
+      margin-bottom: 24px;
+      border-left: 5px solid #2bd1c1;
+      padding-left: 20px;
+    }
+
+    .dashboard-title h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1a2a3a;
+    }
+
+    .dashboard-title p {
+      color: #5a6e7c;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Welcome Section - LIGHT */
+    .welcome-section {
+      background: white;
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .welcome-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a2a3a;
+    }
+
+    .welcome-section p {
+      color: #5a6e7c;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Stats Cards - LIGHT */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e2e8f0;
+      transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(43, 209, 193, 0.15);
+      border-color: #2bd1c1;
+    }
+
+    .stat-icon {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, rgba(43, 209, 193, 0.1), rgba(31, 154, 138, 0.1));
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #2bd1c1;
+    }
+
+    .stat-content h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #1a2a3a;
+    }
+
+    .stat-content p {
+      color: #5a6e7c;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Quick Stats Bar - LIGHT */
+    .quick-stats-bar {
+      background: white;
+      border-radius: 60px;
+      padding: 16px 28px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .quick-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quick-stat-label {
+      color: #5a6e7c;
+      font-size: 0.85rem;
+    }
+
+    .quick-stat-value {
+      font-weight: 700;
+      background: rgba(43, 209, 193, 0.1);
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #1f9a8a;
+    }
+
+    /* Charts Row - LIGHT CARDS */
+    .charts-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .chart-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      width: 100%;
+    }
+
+    .chart-card h3 {
+      font-size: 1rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #1a2a3a;
+    }
+
+    .chart-card h3 i {
+      color: #2bd1c1;
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: auto;
+      min-height: 200px;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto !important;
+      width: 100% !important;
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1a2a3a;
+    }
+
+    .section-header a {
+      color: #2bd1c1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .section-header a:hover {
+      color: #1f9a8a;
+    }
+
+    /* Ticket/Request Cards - LIGHT */
+    .ticket-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ticket-item {
+      background: white;
+      border-radius: 20px;
+      padding: 16px 20px;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+    }
+
+    .ticket-item:hover {
+      border-color: #2bd1c1;
+      box-shadow: 0 4px 12px rgba(43, 209, 193, 0.1);
+    }
+
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .ticket-id {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1a2a3a;
+    }
+
+    .ticket-badge {
+      background: rgba(43, 209, 193, 0.1);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: #1f9a8a;
+      font-weight: 600;
+    }
+
+    .ticket-desc {
+      font-size: 0.85rem;
+      color: #5a6e7c;
+      margin-bottom: 12px;
+    }
+
+    .ticket-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ticket-priority {
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .priority-high { color: #f97316; }
+    .priority-medium { color: #8b5cf6; }
+    .priority-low { color: #2bd1c1; }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .status-in-progress { background: rgba(43, 209, 193, 0.15); color: #1f9a8a; }
+    .status-resolved { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+    .status-pending { background: rgba(249, 115, 22, 0.15); color: #f97316; }
+
+    /* Right Column Cards - LIGHT */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1a2a3a;
+    }
+
+    .info-card h3 i {
+      color: #2bd1c1;
+    }
+
+    .notification-list {
+      list-style: none;
+    }
+
+    .notification-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .notification-item:last-child {
+      border-bottom: none;
+    }
+
+    .notification-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(43, 209, 193, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2bd1c1;
+    }
+
+    .notification-content {
+      flex: 1;
+    }
+
+    .notification-title {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1a2a3a;
+    }
+
+    .notification-time {
+      font-size: 0.65rem;
+      color: #5a6e7c;
+      margin-top: 4px;
+    }
+
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .service-item:last-child {
+      border-bottom: none;
+    }
+
+    .service-name {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: #1a2a3a;
+    }
+
+    .service-status {
+      background: rgba(43, 209, 193, 0.1);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: #1f9a8a;
+      font-weight: 600;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      color: #1a2a3a;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn i {
+      color: #2bd1c1;
+    }
+
+    .action-btn:hover {
+      background: #2bd1c1;
+      color: white;
+      border-color: #2bd1c1;
+      transform: translateY(-2px);
+    }
+
+    .action-btn:hover i {
+      color: white;
+    }
+
+    /* Content Sections */
+    .content-section {
+      display: block;
+    }
+
+    .content-section.hidden {
+      display: none;
+    }
+
+    /* Enhanced Cards - LIGHT */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .enhanced-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .enhanced-card h3 {
+      color: #1a2a3a;
+      margin-bottom: 12px;
+    }
+
+    .enhanced-card p {
+      color: #5a6e7c;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2bd1c1, #1f9a8a);
+      border-radius: 10px;
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #1f9a8a, #148c7a);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      box-shadow: 0 4px 15px rgba(31, 154, 138, 0.3);
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: linear-gradient(135deg, #148c7a, #0e7b6e);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(31, 154, 138, 0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .header-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+      }
+      .logo-area { justify-content: center; }
+      .logo-area img { height: 75px; }
+      .nav-links { justify-content: center; }
+      .right-actions { justify-content: center; }
+    }
+
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .charts-row { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .logo-area img { height: 125px; }
+      .container { padding: 16px; }
+      .stats-row { grid-template-columns: 1fr; }
+      .charts-row { grid-template-columns: 1fr; }
+      .quick-stats-bar { flex-direction: column; border-radius: 24px; align-items: stretch; gap: 12px; }
+      .quick-stat-item { justify-content: space-between; }
+      .nav-btn { padding: 8px 14px; font-size: 12px; }
+      .dashboard-title h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-container">
+    <a href="index.html" class="logo-area">
+      <img src="logo2.webp" alt="IT Services" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'70\' viewBox=\'0 0 200 70\'%3E%3Crect width=\'200\' height=\'70\' rx=\'14\' fill=\'%23070b10\'/%3E%3Ctext x=\'25\' y=\'44\' font-family=\'Inter\' font-size=\'26\' font-weight=\'800\' fill=\'%232bd1c1\'%3EIT%3C/text%3E%3Ctext x=\'75\' y=\'44\' font-family=\'Inter\' font-size=\'24\' font-weight=\'700\' fill=\'%23eef2ff\'%3EServices%3C/text%3E%3C/svg%3E'">
+    </a>
+    <div class="nav-links">
+      <button class="nav-btn active" data-section="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</button>
+      <button class="nav-btn" data-section="tickets"><i class="fas fa-ticket-alt"></i> Support Tickets</button>
+      <button class="nav-btn" data-section="services"><i class="fas fa-cogs"></i> My Services</button>
+      <button class="nav-btn" data-section="billing"><i class="fas fa-credit-card"></i> Billing</button>
+      <button class="nav-btn" data-section="reports"><i class="fas fa-chart-bar"></i> Reports</button>
+    </div>
+    <div class="right-actions">
+      <button class="back-home-btn" id="backHomeBtn"><i class="fas fa-home"></i> Back to Home</button>
+      <button class="back-login-btn" id="backLoginBtn"><i class="fas fa-sign-out-alt"></i> Back to Login</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="dashboard-title">
+    <h1>🏢 Client Dashboard</h1>
+    <p>Monitor your IT services, support tickets, and infrastructure usage</p>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div id="dashboard-section" class="content-section">
+    <div class="welcome-section">
+      <h2>Welcome back, Enterprise Client! 👋</h2>
+      <p>Your IT infrastructure is operating at 99.95% uptime</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-server"></i></div><div class="stat-content"><h3 id="statServers">24</h3><p>Active Servers</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-content"><h3 id="statUsers">156</h3><p>Active Users</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-ticket-alt"></i></div><div class="stat-content"><h3 id="statTickets">8</h3><p>Open Tickets</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-content"><h3 id="statUptime">99.95%</h3><p>Service Uptime</p></div></div>
+    </div>
+
+    <div class="quick-stats-bar">
+      <div class="quick-stat-item"><span class="quick-stat-label">Critical Alerts</span><span class="quick-stat-value" id="quickAlerts">2</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">Avg Response Time</span><span class="quick-stat-value" id="quickResponse">45 min</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">Monthly Usage</span><span class="quick-stat-value" id="quickUsage">1,245 hrs</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">Satisfaction Score</span><span class="quick-stat-value" id="quickSatisfaction">98%</span></div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card"><h3><i class="fas fa-chart-line"></i> Service Usage Trend (Last 7 Days)</h3><div class="chart-container"><canvas id="usageChart"></canvas></div></div>
+      <div class="chart-card"><h3><i class="fas fa-chart-pie"></i> Service Distribution</h3><div class="chart-container"><canvas id="serviceChart"></canvas></div></div>
+      <div class="chart-card"><h3><i class="fas fa-chart-bar"></i> Support Tickets by Priority</h3><div class="chart-container"><canvas id="ticketChart"></canvas></div></div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div>
+        <div class="section-header"><h2>🎫 Recent Support Tickets</h2><a href="404.html">View All <i class="fas fa-arrow-right"></i></a></div>
+        <div class="ticket-cards">
+          <div class="ticket-item">
+            <div class="ticket-header">
+              <span class="ticket-id">#TKT-001234</span>
+              <span class="ticket-badge">IN PROGRESS</span>
+            </div>
+            <div class="ticket-desc">Database connection timeout affecting application performance</div>
+            <div class="ticket-meta">
+              <div class="ticket-priority priority-high">Priority: High</div>
+              <div class="ticket-status"><span class="status-badge status-in-progress">⏳ In Progress</span></div>
+            </div>
+          </div>
+          <div class="ticket-item">
+            <div class="ticket-header">
+              <span class="ticket-id">#TKT-001235</span>
+              <span class="ticket-badge">RESOLVED</span>
+            </div>
+            <div class="ticket-desc">SSL certificate renewal request for main domain</div>
+            <div class="ticket-meta">
+              <div class="ticket-priority priority-medium">Priority: Medium</div>
+              <div class="ticket-status"><span class="status-badge status-resolved">✅ Resolved</span></div>
+            </div>
+          </div>
+          <div class="ticket-item">
+            <div class="ticket-header">
+              <span class="ticket-id">#TKT-001236</span>
+              <span class="ticket-badge">PENDING</span>
+            </div>
+            <div class="ticket-desc">New user access request for 5 team members</div>
+            <div class="ticket-meta">
+              <div class="ticket-priority priority-low">Priority: Low</div>
+              <div class="ticket-status"><span class="status-badge status-pending">⏸ Pending</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="info-card"><h3><i class="fas fa-bell"></i> Notifications</h3><div class="notification-list"><div class="notification-item"><div class="notification-icon"><i class="fas fa-check-circle"></i></div><div class="notification-content"><div class="notification-title">Maintenance completed</div><div class="notification-time">2 hours ago</div></div></div><div class="notification-item"><div class="notification-icon"><i class="fas fa-chart-line"></i></div><div class="notification-content"><div class="notification-title">Monthly usage report ready</div><div class="notification-time">Yesterday</div></div></div><div class="notification-item"><div class="notification-icon"><i class="fas fa-shield-alt"></i></div><div class="notification-content"><div class="notification-title">Security scan completed</div><div class="notification-time">2 days ago</div></div></div></div><a href="404.html" class="action-btn" style="margin-top:10px;">View All</a></div>
+        <div class="info-card"><h3><i class="fas fa-cogs"></i> Active Services</h3><div class="service-list"><div class="service-item"><span class="service-name">Cloud Infrastructure</span><span class="service-status">Active</span></div><div class="service-item"><span class="service-name">Managed Security</span><span class="service-status">Active</span></div><div class="service-item"><span class="service-name">24/7 Support</span><span class="service-status">Active</span></div><div class="service-item"><span class="service-name">Data Backup</span><span class="service-status">Active</span></div></div><a href="404.html" class="action-btn" style="margin-top:10px;">Manage Services</a></div>
+        <div class="info-card"><h3><i class="fas fa-bolt"></i> Quick Actions</h3><div class="action-buttons"><a href="404.html" class="action-btn"><i class="fas fa-plus"></i> New Ticket</a><a href="404.html" class="action-btn"><i class="fas fa-chart-line"></i> View Reports</a><a href="404.html" class="action-btn"><i class="fas fa-headset"></i> Contact Support</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support Tickets Section -->
+  <div id="tickets-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>🎫 Support Tickets</h1><p>Track and manage your support requests</p></div>
+    <div class="ticket-cards">
+      <div class="ticket-item"><div class="ticket-header"><span class="ticket-id">#TKT-001237</span><span class="ticket-badge">OPEN</span></div><div class="ticket-desc">API integration issue with third-party service</div><div class="ticket-meta"><div class="ticket-priority priority-high">Priority: High</div><a href="404.html" class="action-btn" style="padding:4px 12px;">View Details</a></div></div>
+      <div class="ticket-item"><div class="ticket-header"><span class="ticket-id">#TKT-001238</span><span class="ticket-badge">IN REVIEW</span></div><div class="ticket-desc">Request for additional storage capacity</div><div class="ticket-meta"><div class="ticket-priority priority-medium">Priority: Medium</div><a href="404.html" class="action-btn" style="padding:4px 12px;">View Details</a></div></div>
+    </div>
+  </div>
+
+  <!-- My Services Section -->
+  <div id="services-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>📦 My Services</h1><p>View and manage your subscribed IT services</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>Cloud Infrastructure</h3><p>Storage Used: 4.2 TB / 10 TB</p><div class="progress-bar"><div class="progress-fill" style="width:42%"></div></div><p>Compute Hours: 1,245 / 2,500</p><div class="progress-bar"><div class="progress-fill" style="width:49%"></div></div><a href="404.html" class="action-btn" style="margin-top:12px;">Manage</a></div>
+      <div class="enhanced-card"><h3>Security Suite</h3><p>Threats Blocked: 1,247</p><p>Vulnerabilities Fixed: 89</p><p>Last Scan: Today</p><a href="404.html" class="action-btn" style="margin-top:12px;">View Details</a></div>
+    </div>
+  </div>
+
+  <!-- Billing Section -->
+  <div id="billing-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>💰 Billing & Invoicing</h1><p>View your invoices and payment history</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>Current Month</h3><p>Total Due: $4,250.00</p><p>Due Date: Feb 28, 2026</p><div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div><a href="404.html" class="action-btn" style="margin-top:12px;">Pay Now</a></div>
+      <div class="enhanced-card"><h3>Payment History</h3><p>Last Payment: $4,250.00 - Jan 28, 2026</p><p>Previous Balance: $0.00</p><a href="404.html" class="action-btn" style="margin-top:12px;">View Invoices</a></div>
+    </div>
+  </div>
+
+  <!-- Reports Section -->
+  <div id="reports-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>📊 Usage Reports</h1><p>Download detailed service usage reports</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>Monthly Summary</h3><p>Total API Calls: 2.4M</p><p>Data Transfer: 8.2 TB</p><p>Avg Response Time: 142 ms</p><a href="404.html" class="action-btn" style="margin-top:12px;">Download PDF</a></div>
+      <div class="enhanced-card"><h3>Quick Export</h3><div class="action-buttons" style="flex-direction:column;"><a href="404.html" class="action-btn"><i class="fas fa-file-pdf"></i> Usage Report</a><a href="404.html" class="action-btn"><i class="fas fa-file-excel"></i> Cost Analysis</a><a href="404.html" class="action-btn"><i class="fas fa-file-alt"></i> Performance Summary</a></div></div>
+    </div>
+  </div>
+</main>
+
+<button id="backToTopBtn" class="back-to-top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Chart colors
+    const lineColor = '#2bd1c1';
+    const pieColors = ['#2bd1c1', '#f97316', '#8b5cf6', '#ec489a'];
+    const barColors = ['#f97316', '#8b5cf6', '#2bd1c1'];
+    
+    // Service Usage Chart
+    const usageCtx = document.getElementById('usageChart').getContext('2d');
+    let usageChart = new Chart(usageCtx, { 
+      type: 'line', 
+      data: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], 
+        datasets: [{ label: 'Hours Used', data: [124, 138, 142, 156, 168, 98, 86], borderColor: lineColor, backgroundColor: 'rgba(43,209,193,0.1)', tension: 0.4, fill: true, borderWidth: 3 }] }, 
+      options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#e2e8f0' } }, x: { grid: { display: false } } } } 
+    });
+    
+    // Service Distribution Chart
+    const serviceCtx = document.getElementById('serviceChart').getContext('2d');
+    let serviceChart = new Chart(serviceCtx, { type: 'pie', data: { labels: ['Compute', 'Storage', 'Security', 'Support'], datasets: [{ data: [45, 28, 18, 9], backgroundColor: pieColors, borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { position: 'bottom', labels: { font: { size: 11, color: '#5a6e7c' } } } } } });
+    
+    // Ticket Priority Chart
+    const ticketCtx = document.getElementById('ticketChart').getContext('2d');
+    let ticketChart = new Chart(ticketCtx, { type: 'bar', data: { labels: ['High', 'Medium', 'Low'], datasets: [{ label: 'Open Tickets', data: [3, 4, 1], backgroundColor: barColors, borderRadius: 10, barPercentage: 0.7 }] }, options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#e2e8f0' } }, x: { grid: { display: false } } } } });
+
+    // Handle window resize
+    window.addEventListener('resize', function() {
+      usageChart.resize();
+      serviceChart.resize();
+      ticketChart.resize();
+    });
+
+    // Live updates simulation
+    function updateStats() {
+      usageChart.data.datasets[0].data = [124, 138, 142, 156, 168, 98, 86].map(v => v + Math.floor(Math.random() * 20) - 10);
+      usageChart.update();
+      serviceChart.data.datasets[0].data = [45, 28, 18, 9].map(v => v + Math.floor(Math.random() * 6) - 3);
+      serviceChart.update();
+      ticketChart.data.datasets[0].data = [3, 4, 1].map(v => v + Math.floor(Math.random() * 2));
+      ticketChart.update();
+      
+      document.getElementById('statServers').textContent = Math.floor(Math.random() * 10) + 20;
+      document.getElementById('statUsers').textContent = Math.floor(Math.random() * 50) + 130;
+      document.getElementById('statTickets').textContent = Math.floor(Math.random() * 5) + 6;
+      document.getElementById('statUptime').textContent = (Math.random() * 0.2 + 99.85).toFixed(2) + '%';
+      document.getElementById('quickAlerts').textContent = Math.floor(Math.random() * 3) + 1;
+      document.getElementById('quickResponse').textContent = Math.floor(Math.random() * 20) + 35 + ' min';
+      document.getElementById('quickUsage').textContent = Math.floor(Math.random() * 300) + 1100 + ' hrs';
+      document.getElementById('quickSatisfaction').textContent = (Math.random() * 2 + 97).toFixed(1) + '%';
+    }
+    setInterval(updateStats, 8000);
+
+    // Navigation
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const sections = {
+      dashboard: document.getElementById('dashboard-section'),
+      tickets: document.getElementById('tickets-section'),
+      services: document.getElementById('services-section'),
+      billing: document.getElementById('billing-section'),
+      reports: document.getElementById('reports-section')
+    };
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        navBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const section = this.getAttribute('data-section');
+        Object.values(sections).forEach(s => { if (s) s.classList.add('hidden'); });
+        if (sections[section]) {
+          sections[section].classList.remove('hidden');
+        }
+      });
+    });
+
+    document.getElementById('backHomeBtn').addEventListener('click', () => window.location.href = 'index.html');
+    document.getElementById('backLoginBtn').addEventListener('click', () => window.location.href = 'login.html');
+  });
+
+  // Back to Top Button Functionality
+  (function() {
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (!backToTopBtn) return;
+    
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
+      }
+    });
+    
+    backToTopBtn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+</body>
+</html>

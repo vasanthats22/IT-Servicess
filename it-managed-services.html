@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>IT Managed Services | 24/7 Enterprise IT Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Outfit', sans-serif;
+            background: #f0f4f8;
+            color: #1a2a3a;
+            overflow-x: hidden;
+            width: 100%;
+            padding-top: 70px;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        :root {
+            --primary: #1f9a8a;
+            --primary-dark: #0e7b6e;
+            --primary-light: #cdf0ea;
+            --secondary: #f59e0b;
+            --dark: #1a2a3a;
+            --dark-light: #2d4a6e;
+            --gray: #5a6e7c;
+            --gray-light: #e2e8f0;
+            --white: #ffffff;
+            --bg-light: #f0f4f8;
+        }
+
+        section {
+            padding: 80px 0;
+            width: 100%;
+        }
+
+        /* Button Styles */
+        .btn-teal, .btn-outline-teal, .btn-white-teal, .btn-back-teal {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: none;
+        }
+        .btn-teal { background: var(--primary); color: white; padding: 14px 32px; }
+        .btn-teal:hover { background: var(--primary-dark); transform: translateY(-2px); gap: 14px; }
+        .btn-outline-teal { background: transparent; border: 2px solid var(--primary); color: var(--primary); padding: 12px 30px; }
+        .btn-outline-teal:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-white-teal { background: white; color: var(--primary); padding: 12px 28px; }
+        .btn-white-teal:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-back-teal { 
+            background: rgba(31, 154, 138, 0.12); 
+            color: var(--primary); 
+            padding: 10px 24px; 
+            border-radius: 40px; 
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .btn-back-teal:hover { background: var(--primary); color: white; transform: translateY(-2px); gap: 12px; }
+
+        /* ========== FIXED BACK TO SERVICES BAR - NEVER MOVES ========== */
+        .fixed-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            padding: 14px 0;
+            border-bottom: 1px solid var(--gray-light);
+            z-index: 10000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .fixed-nav .container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-badge {
+            display: inline-block;
+            background: rgba(31, 154, 138, 0.12);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 30px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ========== SECTION 1: HERO WITH IMAGE ========== */
+        .section-1 {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            color: white;
+        }
+        .hero-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+        .hero-left { flex: 1; }
+        .hero-right { flex: 1; }
+        .hero-right img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+        }
+        .hero-badge {
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            margin-bottom: 20px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .stat-block { text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: 800; color: var(--primary-light); }
+        @media (max-width: 992px) {
+            .hero-wrapper { flex-direction: column; text-align: center; }
+            .hero-stats { justify-content: center; }
+        }
+
+        /* ========== SECTION 2: MASONRY GRID CARDS ========== */
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        .masonry-item {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid var(--gray-light);
+            transition: all 0.3s ease;
+        }
+        .masonry-item:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 15px 30px rgba(31,154,138,0.08); }
+        .masonry-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+        .masonry-large { grid-column: span 2; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .masonry-large .btn-outline-teal { border-color: white; color: white; }
+        .masonry-icon { font-size: 2rem; color: var(--primary); margin-bottom: 15px; }
+        .masonry-large .masonry-icon { color: white; }
+        @media (max-width: 768px) {
+            .masonry-grid { grid-template-columns: 1fr; }
+            .masonry-large { grid-column: span 1; }
+        }
+
+        /* ========== SECTION 3: TIMELINE WITH IMAGE ========== */
+        .timeline-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        .timeline-vertical {
+            flex: 1;
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline-vertical::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--primary-light);
+        }
+        .timeline-node {
+            position: relative;
+            padding-bottom: 35px;
+            padding-left: 30px;
+        }
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+        .timeline-node:last-child { padding-bottom: 0; }
+        .timeline-image {
+            flex: 1;
+        }
+        .timeline-image img {
+            width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+        }
+        @media (max-width: 992px) {
+            .timeline-wrapper { flex-direction: column; }
+            .timeline-vertical { padding-left: 20px; }
+            .timeline-node { padding-left: 20px; }
+            .timeline-node::before { left: -28px; }
+        }
+
+        /* ========== SECTION 4: SPOTLIGHT VIDEO ========== */
+        .spotlight-video {
+            background: var(--white);
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        .spotlight-inner {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .spotlight-text {
+            flex: 1;
+            padding: 50px;
+        }
+        .spotlight-media {
+            flex: 1;
+            background: var(--dark);
+            position: relative;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .spotlight-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+        }
+        .spotlight-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+        }
+        .play-spotlight {
+            position: relative;
+            z-index: 2;
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+        }
+        @media (max-width: 992px) {
+            .spotlight-inner { flex-direction: column; }
+            .spotlight-text { text-align: center; padding: 40px; }
+            .spotlight-media { min-height: 280px; }
+        }
+
+        /* ========== SECTION 5: PRICING CARDS ========== */
+        .pricing-compare {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .price-compare-card {
+            flex: 1;
+            background: var(--white);
+            border-radius: 28px;
+            padding: 35px;
+            text-align: center;
+            border: 1px solid var(--gray-light);
+            transition: all 0.3s;
+        }
+        .price-compare-card:hover { transform: translateY(-6px); border-color: var(--primary); }
+        .price-featured { border: 2px solid var(--primary); background: linear-gradient(135deg, var(--white), var(--primary-light)); }
+        .price-number { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin: 15px 0; }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            box-shadow: 0 4px 15px rgba(31,154,138,0.3);
+        }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+        @media (max-width: 768px) {
+            .back-to-top { bottom: 20px; right: 20px; width: 45px; height: 45px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== FIXED BACK TO SERVICES BUTTON - NEVER MOVES ========== -->
+<div class="fixed-nav">
+    <div class="container">
+        <a href="services.html" class="btn-back-teal"><i class="fas fa-arrow-left"></i> ← Back to All Services</a>
+    </div>
+</div>
+
+<!-- ========== SECTION 1: HERO WITH IMAGE ========== -->
+<section class="section-1">
+    <div class="container">
+        <div class="hero-wrapper">
+            <div class="hero-left" data-aos="fade-right">
+                <div class="hero-badge">⚡ 24/7 MANAGED IT SERVICES</div>
+                <h1 style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; margin: 20px 0;">Enterprise IT Support That Never Sleeps</h1>
+                <p style="opacity: 0.9; margin: 20px 0;">Proactive monitoring, instant incident response, and strategic IT management for modern enterprises.</p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="404.html" class="btn-white-teal">Get Started <i class="fas fa-arrow-right"></i></a>
+                    <a href="404.html" class="btn-outline-teal" style="border-color: white; color: white;">Schedule Demo <i class="fas fa-calendar"></i></a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-block"><div class="stat-number">99.99%</div><div>Uptime</div></div>
+                    <div class="stat-block"><div class="stat-number">&lt;15min</div><div>Response</div></div>
+                    <div class="stat-block"><div class="stat-number">500+</div><div>Clients</div></div>
+                </div>
+            </div>
+            <div class="hero-right" data-aos="fade-left">
+                <img src="its11.webp" alt="IT Support Team">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SECTION 2: MASONRY GRID CARDS WITH IMAGES ========== -->
+<section>
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">🛡️ CORE SERVICES</span>
+            <h2 class="section-title">What We Offer</h2>
+            <p class="section-subtitle">Comprehensive managed IT services tailored to your business needs</p>
+        </div>
+        <div class="masonry-grid">
+            <div class="masonry-item" data-aos="fade-up">
+                <img src="its12.webp" alt="Security">
+                <div class="masonry-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Zero-Trust Security</h3>
+                <p style="color: var(--gray);">Continuous verification for all users and devices across your network.</p>
+                <a href="404.html" class="btn-outline-teal" style="margin-top: 15px;">Learn More →</a>
+            </div>
+            <div class="masonry-item" data-aos="fade-up" data-aos-delay="100">
+                <img src="its13.webp" alt="AI Monitoring">
+                <div class="masonry-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>AI-Powered Monitoring</h3>
+                <p style="color: var(--gray);">Real-time threat detection to prevent issues before they occur.</p>
+                <a href="404.html" class="btn-outline-teal" style="margin-top: 15px;">Learn More →</a>
+            </div>
+            <div class="masonry-item" data-aos="fade-up" data-aos-delay="200">
+                <img src="its14.webp" alt="24/7 Support">
+                <div class="masonry-icon"><i class="fas fa-headset"></i></div>
+                <h3>24/7 Concierge Support</h3>
+                <p style="color: var(--gray);">Dedicated team available round-the-clock for your business.</p>
+                <a href="404.html" class="btn-outline-teal" style="margin-top: 15px;">Learn More →</a>
+            </div>
+            <div class="masonry-item masonry-large" data-aos="fade-up" data-aos-delay="300">
+                <div class="masonry-icon"><i class="fas fa-database"></i></div>
+                <h3>Disaster Recovery & Backup</h3>
+                <p style="margin: 15px 0;">Automated backups and rapid recovery solutions to ensure business continuity with minimal downtime.</p>
+                <a href="404.html" class="btn-outline-teal" style="border-color: white; color: white; margin-top: 15px;">Learn More →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SECTION 3: TIMELINE WITH IMAGE ========== -->
+<section style="background: var(--bg-light);">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">📋 OUR PROCESS</span>
+            <h2 class="section-title">How We Deliver Excellence</h2>
+            <p class="section-subtitle">A proven methodology for successful IT service delivery</p>
+        </div>
+        <div class="timeline-wrapper">
+            <div class="timeline-vertical" data-aos="fade-right">
+                <div class="timeline-node">
+                    <h3>01. Discovery & Assessment</h3>
+                    <p style="color: var(--gray);">We analyze your current IT infrastructure and identify opportunities for improvement.</p>
+                    <a href="404.html" class="btn-back-teal" style="margin-top: 10px; display: inline-block;">Learn More →</a>
+                </div>
+                <div class="timeline-node">
+                    <h3>02. Strategy & Planning</h3>
+                    <p style="color: var(--gray);">Custom IT roadmap designed for your unique business goals.</p>
+                    <a href="404.html" class="btn-back-teal" style="margin-top: 10px; display: inline-block;">Learn More →</a>
+                </div>
+                <div class="timeline-node">
+                    <h3>03. Implementation & Deployment</h3>
+                    <p style="color: var(--gray);">Seamless deployment with zero business disruption.</p>
+                    <a href="404.html" class="btn-back-teal" style="margin-top: 10px; display: inline-block;">Learn More →</a>
+                </div>
+                <div class="timeline-node">
+                    <h3>04. 24/7 Support & Optimization</h3>
+                    <p style="color: var(--gray);">Ongoing support, proactive monitoring, and continuous improvement.</p>
+                    <a href="404.html" class="btn-back-teal" style="margin-top: 10px; display: inline-block;">Learn More →</a>
+                </div>
+            </div>
+            <div class="timeline-image" data-aos="fade-left">
+                <img src="its15.webp" alt="IT Process">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SECTION 4: SPOTLIGHT VIDEO SECTION ========== -->
+<section>
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">🎥 WATCH DEMO</span>
+            <h2 class="section-title">See Our Platform in Action</h2>
+            <p class="section-subtitle">Watch how we transform IT operations for enterprise clients</p>
+        </div>
+        <div class="spotlight-video" data-aos="zoom-in">
+            <div class="spotlight-inner">
+                <div class="spotlight-text">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Intelligent IT Operations</h3>
+                    <p style="color: var(--gray);">See how our AI-powered platform detects and resolves issues before they impact your business, ensuring 99.99% uptime.</p>
+                    <a href="404.html" class="btn-teal" style="margin-top: 25px;">Request Live Demo <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="spotlight-media">
+                    <img src="its16.webp" alt="Video Thumbnail" id="videoThumb">
+                    <video id="managedVideo" style="opacity: 0; width: 100%; height: 100%; object-fit: cover;">
+                        <source src="itsv1.mp4" type="video/mp4">
+                    </video>
+                    <button class="play-spotlight" id="playVideoBtn"><i class="fas fa-play fa-2x"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SECTION 5: PRICING CARDS ========== -->
+<section style="background: var(--bg-light);">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">💰 PRICING</span>
+            <h2 class="section-title">Simple, Transparent Plans</h2>
+            <p class="section-subtitle">Choose the plan that fits your business needs</p>
+        </div>
+        <div class="pricing-compare">
+            <div class="price-compare-card" data-aos="fade-right">
+                <h3>Essential</h3>
+                <div class="price-number">$0</div>
+                <p style="color: var(--gray);">Free forever</p>
+                <a href="404.html" class="btn-outline-teal" style="margin-top: 20px;">Get Started</a>
+            </div>
+            <div class="price-compare-card price-featured" data-aos="fade-up">
+                <h3>Professional</h3>
+                <div class="price-number">$299</div>
+                <p style="color: var(--gray);">per month</p>
+                <a href="404.html" class="btn-teal" style="margin-top: 20px;">Get Started</a>
+            </div>
+            <div class="price-compare-card" data-aos="fade-left">
+                <h3>Enterprise</h3>
+                <div class="price-number">Custom</div>
+                <p style="color: var(--gray);">Tailored solution</p>
+                <a href="404.html" class="btn-outline-teal" style="margin-top: 20px;">Contact Sales</a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="404.html" class="btn-teal">Start Free Consultation <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="backToTopBtn">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: false, mirror: false, offset: 40 });
+
+    // Video Play Button Functionality
+    const video = document.getElementById('managedVideo');
+    const playBtn = document.getElementById('playVideoBtn');
+    const videoThumb = document.getElementById('videoThumb');
+    
+    if (video && playBtn) {
+        let videoPlaying = false;
+        
+        playBtn.addEventListener('click', () => {
+            if (!videoPlaying) {
+                video.style.opacity = '1';
+                if (videoThumb) videoThumb.style.opacity = '0';
+                video.play();
+                playBtn.innerHTML = '<i class="fas fa-pause fa-2x"></i>';
+                videoPlaying = true;
+            } else {
+                video.pause();
+                playBtn.innerHTML = '<i class="fas fa-play fa-2x"></i>';
+                videoPlaying = false;
+            }
+        });
+        
+        video.addEventListener('ended', () => {
+            playBtn.innerHTML = '<i class="fas fa-play fa-2x"></i>';
+            videoPlaying = false;
+        });
+    }
+
+    // Back to Top Button
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    });
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>
